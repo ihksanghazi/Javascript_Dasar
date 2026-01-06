@@ -1,227 +1,208 @@
-# 🟦 Pertemuan 2 Variabel & Tipe Data JavaScript
+# 🟦 Modul 3 Operator & Percabangan (Logika Keputusan)
 
 **🎯 Tujuan Pembelajaran**
-
 Setelah pertemuan ini, peserta mampu:
 
-- Memahami konsep penyimpanan data di JavaScript
-- Menggunakan `var`, `let`, dan `const` dengan benar
-- Mengenali tipe data dasar
-- Melakukan operasi matematika
-- Menampilkan data ke console
+- Menggunakan operator perbandingan & logika
+- Membuat keputusan menggunakan percabangan
+- Menerapkan logika pada studi kasus nyata
+- Membuat program cek nilai dan cek usia
 
-## 1️⃣ Apa itu Variabel?
+## 1️⃣ Operator Perbandingan
 
-**Variabel** adalah tempat untuk menyimpan data agar bisa digunakan kembali.
-📦 Analogi:
-Variabel = kotak
-Nilai = isi kotak
+Operator perbandingan digunakan untuk **membandingkan dua nilai** dan menghasilkan **Boolean** (`true` / `false`).
+| Operator | Arti | Contoh |
+| -------- | ----------------- | ------------------- |
+| `==` | Sama nilai | `"5" == 5` → true |
+| `===` | Sama nilai & tipe | `"5" === 5` → false |
+| `!=` | Tidak sama | `5 != 3` |
+| `<` | Lebih kecil | `3 < 5` |
+| `>` | Lebih besar | `7 > 2` |
+
+**📌 Best Practice**: Gunakan `===` agar hasil lebih aman.
+
+### 🧪 Praktik 1: Operator Perbandingan
+
+```html
+<script>
+  console.log(5 == "5"); // true
+  console.log(5 === "5"); // false
+  console.log(10 != 8); // true
+  console.log(3 < 7); // true
+  console.log(9 > 12); // false
+</script>
+```
+
+## 2️⃣ Operator Logika
+
+Digunakan untuk **menggabungkan beberapa kondisi**.
+| Operator | Arti | Contoh | | | | |
+| -------- | ---- | --------------------- | ---- | ---- | - | ------------ |
+| `&&` | DAN | true && false → false | | | | |
+| `       |      |` | ATAU | true | | false → true |
+| `!` | NOT | !true → false | | | | |
+
+### 🧪 Praktik 2: Operator Logika
+
+```html
+<script>
+  let nilai = 80;
+  let kehadiran = 90;
+
+  console.log(nilai >= 75 && kehadiran >= 80);
+  console.log(nilai >= 75 || kehadiran >= 80);
+  console.log(!(nilai < 75));
+</script>
+```
+
+## 3️⃣ Percabangan if
+
+`if` digunakan untuk menjalankan kode **jika kondisi bernilai true**.
 
 ```js
-let nama = "Budi";
+if (kondisi) {
+  // dijalankan jika true
+}
 ```
 
-- `nama` → nama variabel
-- `"Budi"` → nilai yang disimpan
-
-### 🧪 Praktik 1: Variabel Pertama
+### 🧪 Praktik 3: if
 
 ```html
 <script>
-  let nama = "Andi";
-  let umur = 22;
+  let nilai = 85;
 
-  console.log(nama);
-  console.log(umur);
+  if (nilai >= 75) {
+    console.log("Lulus");
+  }
 </script>
 ```
 
-👉 Buka **Inspect → Console**
+## 4️⃣ Percabangan else
 
-## 2️⃣ var, let, dan const
+`else` dijalankan jika kondisi `if` bernilai false.
 
-**📘 Perbedaan Utama**
-| Keyword | Bisa diubah | Scope | Direkomendasikan |
-| ------- | ----------- | -------- | ---------------- |
-| `var` | ✅ | function | ❌ |
-| `let` | ✅ | block | ✅ |
-| `const` | ❌ | block | ✅ |
-
-**📌 Best Practice:**
-
-- Gunakan `let` jika nilai bisa berubah
-- Gunakan `const` jika nilai tetap
-
-### 🧪 Praktik 2: let vs const
+### 🧪 Praktik 4: if – else
 
 ```html
 <script>
-  let umur = 22;
-  umur = 23; // boleh
+  let nilai = 60;
 
-  const tahunLahir = 2003;
-  // tahunLahir = 2004; ❌ error
-
-  console.log(umur);
-  console.log(tahunLahir);
+  if (nilai >= 75) {
+    console.log("Lulus");
+  } else {
+    console.log("Tidak Lulus");
+  }
 </script>
 ```
 
-👉 Coba uncomment baris error dan lihat hasilnya
+## 5️⃣ Percabangan else if
 
-## 3️⃣ Tipe Data di JavaScript
+Digunakan untuk **lebih dari dua kondisi**.
 
-### 🔹 A. String
+### 🧪 Praktik 5: else if
 
-String digunakan untuk **teks** dan ditulis dengan:
+```html
+<script>
+  let nilai = 82;
 
-- `" "`
-- `' '`
+  if (nilai >= 85) {
+    console.log("Grade A");
+  } else if (nilai >= 75) {
+    console.log("Grade B");
+  } else {
+    console.log("Grade C");
+  }
+</script>
+```
+
+## 6️⃣ Percabangan switch
+
+`switch` digunakan jika `banyak kondisi berdasarkan satu nilai`.
 
 ```js
-let nama = "Siti";
+switch (nilai) {
+  case 1:
+    break;
+}
 ```
 
-#### 🧪 Praktik 3: String
+### 🧪 Praktik 6: switch
 
 ```html
 <script>
-  let nama = "Siti";
-  let jurusan = "Informatika";
+  let hari = 3;
 
-  console.log("Nama:", nama);
-  console.log("Jurusan:", jurusan);
+  switch (hari) {
+    case 1:
+      console.log("Senin");
+      break;
+    case 2:
+      console.log("Selasa");
+      break;
+    case 3:
+      console.log("Rabu");
+      break;
+    default:
+      console.log("Hari tidak valid");
+  }
 </script>
 ```
 
-### 🔹 B. Number
+## 7️⃣ Studi Kasus 1: Cek Nilai Lulus / Tidak Lulus
 
-Number digunakan untuk:
+**🎯 Aturan:**
 
-- Bilangan bulat
-- Bilangan desimal
+- Nilai ≥ 75 → Lulus
+- Nilai < 75 → Tidak Lulus
 
-```js
-let nilai = 90;
-let ipk = 3.75;
-```
-
-#### 🧪 Praktik 4: Number
+### 🧪 Praktik 7: Program Kelulusan
 
 ```html
 <script>
-  let a = 10;
-  let b = 5;
+  let nilai = 78;
 
-  console.log(a + b);
-  console.log(a - b);
-  console.log(a * b);
-  console.log(a / b);
+  if (nilai >= 75) {
+    console.log("Status: Lulus");
+  } else {
+    console.log("Status: Tidak Lulus");
+  }
 </script>
 ```
 
-### 🔹 C. Boolean
+## 8️⃣ Studi Kasus 2: Program Cek Usia
 
-Boolean hanya punya **dua nilai**:
+**🎯 Aturan:**
 
-- `true`
-- `false`
+- Usia < 13 → Anak-anak
+- Usia 13–17 → Remaja
+- Usia ≥ 18 → Dewasa
 
-Biasanya digunakan untuk `logika & kondisi`
-
-#### 🧪 Praktik 5: Boolean
-
-```html
-<script>
-  let sudahLogin = true;
-  let punyaAkses = false;
-
-  console.log(sudahLogin);
-  console.log(punyaAkses);
-</script>
-```
-
-### 🔹 D. Null & Undefined
-
-| Tipe        | Arti                          |
-| ----------- | ----------------------------- |
-| `undefined` | Variabel ada tapi belum diisi |
-| `null`      | Sengaja dikosongkan           |
-
-#### 🧪 Praktik 6: Null & Undefined
+### 🧪 Praktik 8: Program Cek Usia
 
 ```html
 <script>
-  let alamat;
-  let pekerjaan = null;
+  let usia = 22;
 
-  console.log(alamat); // undefined
-  console.log(pekerjaan); // null
-</script>
-```
-
-## 4️⃣ Operator Dasar
-
-Operator digunakan untuk **mengolah data**
-| Operator | Fungsi |
-| -------- | ------ |
-| `+` | Tambah |
-| `-` | Kurang |
-| `*` | Kali |
-| `/` | Bagi |
-
-### 🧪 Praktik 7: Operator
-
-```html
-<script>
-  let x = 20;
-  let y = 4;
-
-  console.log("Tambah:", x + y);
-  console.log("Kurang:", x - y);
-  console.log("Kali:", x * y);
-  console.log("Bagi:", x / y);
-</script>
-```
-
-## 5️⃣ Mini Project: Kalkulator Sederhana
-
-- Menggunakan variabel
-- Menggunakan operator
-- Menampilkan hasil ke console
-
-### 🧪 Praktik 8: Kalkulator Dasar
-
-```html
-<script>
-  let angka1 = 10;
-  let angka2 = 5;
-
-  let tambah = angka1 + angka2;
-  let kurang = angka1 - angka2;
-  let kali = angka1 * angka2;
-  let bagi = angka1 / angka2;
-
-  console.log("Angka 1:", angka1);
-  console.log("Angka 2:", angka2);
-  console.log("Hasil Tambah:", tambah);
-  console.log("Hasil Kurang:", kurang);
-  console.log("Hasil Kali:", kali);
-  console.log("Hasil Bagi:", bagi);
+  if (usia < 13) {
+    console.log("Kategori: Anak-anak");
+  } else if (usia < 18) {
+    console.log("Kategori: Remaja");
+  } else {
+    console.log("Kategori: Dewasa");
+  }
 </script>
 ```
 
 ## 🧠 Latihan Mandiri
 
-1️⃣ Buat variabel:
+1️⃣ Buat program:
 
-- Nama
-- Umur
-- Status (true / false)
+- Cek bilangan ganjil / genap
 
-2️⃣ Hitung:
+2️⃣ Program:
 
-- Luas persegi panjang
-- Keliling persegi panjang
+- Cek nilai huruf (A, B, C, D)
 
-3️⃣ Tampilkan semua hasil ke **console**
+3️⃣ Program:
+
+- Cek usia boleh membuat SIM atau tidak
