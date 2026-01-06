@@ -1,230 +1,272 @@
-# 🟦 Modul 5 Function (Fungsi) di JavaScript
+# 🟦 Modul 6 Array & Object di JavaScript
 
 **🎯 Tujuan Pembelajaran**
+
 Setelah pertemuan ini, peserta mampu:
 
-- Memahami konsep function
-- Menulis function dengan berbagai cara
-- Menggunakan parameter & `return`
-- Membuat function reusable
-- Menerapkan function pada studi kasus nyata
+- Mengelola banyak data menggunakan array
+- Mengakses dan memanipulasi data array
+- Menggunakan method array umum
+- Menyimpan data kompleks menggunakan object
+- Menerapkan array & object pada studi kasus nyata
 
-## 1️⃣ Apa itu Function?
+## 1️⃣ Apa itu Array?
 
-**Function** adalah sekumpulan kode yang **dapat dipanggil berulang kali** untuk melakukan tugas tertentu.
-📦 Analogi:
+**Array** adalah tipe data untuk **menyimpan banyak nilai dalam satu variabel**.
 
-- Function = mesin
-- Input = parameter
-- Output = return
+```js
+let nama = ["Andi", "Budi", "Siti"];
+```
 
-Tanpa function:
+📌 Cocok untuk:
 
-- Kode panjang
-- Sulit dirawat
-- Banyak pengulangan
+- Daftar siswa
+- List produk
+- Kumpulan nilai
 
-**🧪 Praktik Awal (Tanpa Function)**
+**🧪 Praktik 1: Membuat Array**
 
 ```html
 <script>
-  let panjang = 10;
-  let lebar = 5;
-  let luas = panjang * lebar;
-  console.log(luas);
+  let siswa = ["Andi", "Budi", "Siti"];
 
-  panjang = 8;
-  lebar = 4;
-  luas = panjang * lebar;
-  console.log(luas);
+  console.log(siswa);
 </script>
 ```
 
-❌ Kode berulang
+## 2️⃣ Index Array
 
-## 2️⃣ Function Declaration
+Array menggunakan **index** (dimulai dari 0).
 
-**📘 Penjelasan**
-Cara paling umum dan mudah dibaca.
-
-```js
-function namaFunction() {
-  // kode
-}
+```txt
+["Andi", "Budi", "Siti"]
+   0       1        2
 ```
 
-**🧪 Praktik 1: Function Declaration Dasar**
+**🧪 Praktik 2: Mengakses Index Array**
 
 ```html
 <script>
-  function sapa() {
-    console.log("Halo, selamat belajar JavaScript!");
-  }
+  let siswa = ["Andi", "Budi", "Siti"];
 
-  sapa();
-  sapa();
+  console.log(siswa[0]);
+  console.log(siswa[1]);
+  console.log(siswa[2]);
 </script>
 ```
 
-📌 Function bisa dipanggil berkali-kali
-
-## 3️⃣ Parameter & Return
-
-**Parameter** → data masuk
-**Return** → data keluar
-
-```js
-function hitung(a, b) {
-  return a + b;
-}
-```
-
-**🧪 Praktik 2: Function dengan Parameter**
+**🧪 Praktik 3: Mengubah Data Array**
 
 ```html
 <script>
-  function luasPersegiPanjang(panjang, lebar) {
-    let luas = panjang * lebar;
-    return luas;
-  }
+  let siswa = ["Andi", "Budi", "Siti"];
 
-  console.log(luasPersegiPanjang(10, 5));
-  console.log(luasPersegiPanjang(7, 3));
+  siswa[1] = "Rina";
+
+  console.log(siswa);
 </script>
 ```
 
-## 4️⃣ Function Expression
+## 3️⃣ Method Array Dasar
 
-Function disimpan dalam variabel.
+### 🔹 A. push()
+
+Menambahkan data ke **akhir array**.
+
+**🧪 Praktik 4: push()**
+
+```html
+<script>
+  let siswa = ["Andi", "Budi"];
+
+  siswa.push("Siti");
+
+  console.log(siswa);
+</script>
+```
+
+### 🔹 B. pop()
+
+Menghapus data **terakhir** dari array.
+
+**🧪 Praktik 5: pop()**
+
+```html
+<script>
+  let siswa = ["Andi", "Budi", "Siti"];
+
+  siswa.pop();
+
+  console.log(siswa);
+</script>
+```
+
+### 🔹 C. length
+
+Mengetahui **jumlah data** dalam array.
+
+**🧪 Praktik 6: length**
+
+```html
+<script>
+  let siswa = ["Andi", "Budi", "Siti"];
+
+  console.log("Jumlah siswa:", siswa.length);
+</script>
+```
+
+## 4️⃣ Looping Array: forEach & map
+
+### 🔹 A. forEach()
+
+Digunakan untuk **menampilkan atau memproses setiap data**.
+
+**🧪 Praktik 7: forEach()**
+
+```html
+<script>
+  let siswa = ["Andi", "Budi", "Siti"];
+
+  siswa.forEach(function (nama, index) {
+    console.log(index + 1 + ". " + nama);
+  });
+</script>
+```
+
+### 🔹 B. map()
+
+Digunakan untuk **membuat array baru** dari array lama.
+
+**🧪 Praktik 8: map()**
+
+```html
+<script>
+  let angka = [1, 2, 3, 4];
+
+  let kuadrat = angka.map(function (nilai) {
+    return nilai * nilai;
+  });
+
+  console.log(kuadrat);
+</script>
+```
+
+## 5️⃣ Studi Kasus 1: Daftar Nama Siswa
+
+Mengelola dan menampilkan data siswa.
+
+**🧪 Praktik 9: Daftar Siswa**
+
+```html
+<script>
+  let siswa = ["Andi", "Budi", "Siti"];
+
+  siswa.push("Rina");
+
+  siswa.forEach(function (nama, index) {
+    console.log(index + 1 + ". " + nama);
+  });
+
+  console.log("Total siswa:", siswa.length);
+</script>
+```
+
+## 6️⃣ Apa itu Object?
+
+**Object** digunakan untuk menyimpan data dengan **key dan value**.
 
 ```js
-const namaFunction = function () {
-  // kode
+let produk = {
+  nama: "Laptop",
+  harga: 8000000,
 };
 ```
 
-📌 Biasanya digunakan untuk function dinamis.
+📌 Cocok untuk data nyata:
 
-**🧪 Praktik 3: Function Expression**
+- Produk
+- User
+- Profil
+
+**🧪 Praktik 10: Object Dasar**
 
 ```html
 <script>
-  const sapa = function (nama) {
-    console.log("Halo " + nama);
+  let produk = {
+    nama: "Laptop",
+    harga: 8000000,
+    stok: 5,
   };
 
-  sapa("Andi");
-  sapa("Siti");
+  console.log(produk);
 </script>
 ```
 
-## 5️⃣ Arrow Function
+## 7️⃣ Mengakses & Mengubah Object
 
-Versi singkat dari function expression (ES6).
-
-```js
-const fungsi = () => {
-  // kode
-};
-```
-
-**🧪 Praktik 4: Arrow Function Dasar**
+**🧪 Praktik 11: Akses Object**
 
 ```html
 <script>
-  const sapa = () => {
-    console.log("Halo dari arrow function");
+  let produk = {
+    nama: "Laptop",
+    harga: 8000000,
+    stok: 5,
   };
 
-  sapa();
+  console.log(produk.nama);
+  console.log(produk.harga);
 </script>
 ```
 
-**🧪 Praktik 5: Arrow Function dengan Parameter & Return**
+**🧪 Praktik 12: Ubah Object**
 
 ```html
 <script>
-  const hitungLuas = (panjang, lebar) => {
-    return panjang * lebar;
+  let produk = {
+    nama: "Laptop",
+    harga: 8000000,
+    stok: 5,
   };
 
-  console.log(hitungLuas(6, 4));
+  produk.stok = 10;
+
+  console.log(produk);
 </script>
 ```
 
-**🧪 Praktik 6: Arrow Function Sederhana**
+## 8️⃣ Studi Kasus 2: Data Produk (Object)
+
+Menyimpan dan menampilkan data produk.
+
+**🧪 Praktik 13: Data Produk**
 
 ```html
 <script>
-  const tambah = (a, b) => a + b;
+  let produk = {
+    nama: "Smartphone",
+    harga: 3000000,
+    stok: 20,
+    tersedia: true,
+  };
 
-  console.log(tambah(3, 5));
+  console.log("Nama Produk:", produk.nama);
+  console.log("Harga:", produk.harga);
+  console.log("Stok:", produk.stok);
+  console.log("Tersedia:", produk.tersedia);
 </script>
 ```
 
-## 6️⃣ Studi Kasus 1: Function Hitung Luas
+## 🧠 Latihan Mandiri (Wajib)
 
-Menggunakan function untuk menghitung berbagai bangun.
+1️⃣ Buat array:
 
-**🧪 Praktik 7: Hitung Luas Persegi & Persegi Panjang**
+- Daftar 5 hobi
 
-```html
-<script>
-  function luasPersegi(sisi) {
-    return sisi * sisi;
-  }
+2️⃣ Tambahkan & hapus data array
 
-  function luasPersegiPanjang(panjang, lebar) {
-    return panjang * lebar;
-  }
+3️⃣ Buat object:
 
-  console.log("Luas Persegi:", luasPersegi(5));
-  console.log("Luas Persegi Panjang:", luasPersegiPanjang(10, 4));
-</script>
-```
+- Data diri (nama, umur, pekerjaan)
 
-## 7️⃣ Studi Kasus 2: Function Kalkulator
-
-Membuat kalkulator sederhana berbasis function.
-
-**🧪 Praktik 8: Kalkulator Function**
-
-```html
-<script>
-  function tambah(a, b) {
-    return a + b;
-  }
-
-  function kurang(a, b) {
-    return a - b;
-  }
-
-  function kali(a, b) {
-    return a * b;
-  }
-
-  function bagi(a, b) {
-    return a / b;
-  }
-
-  console.log("Tambah:", tambah(10, 5));
-  console.log("Kurang:", kurang(10, 5));
-  console.log("Kali:", kali(10, 5));
-  console.log("Bagi:", bagi(10, 5));
-</script>
-```
-
-## 🧠 Latihan Mandiri
-
-1️⃣ Buat function:
-
-- Hitung keliling persegi
-- Hitung keliling persegi panjang
-
-2️⃣ Buat kalkulator:
-
-- Menggunakan arrow function
-
-3️⃣ Panggil function minimal:
-
-- 3 kali dengan nilai berbeda
+4️⃣ Tampilkan semua data ke console
