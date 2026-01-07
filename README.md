@@ -1,240 +1,254 @@
-# 🟦 Modul 7 DOM (Document Object Model)
+# 🟦 Modul 8 Form & Event Handling di JavaScript
 
 **🎯 Tujuan Pembelajaran**
 
 Setelah pertemuan ini, peserta mampu:
 
-- Memahami konsep DOM
-- Mengambil elemen HTML menggunakan JavaScript
-- Mengubah teks dan style HTML
-- Menggunakan event untuk interaksi user
-- Membuat tombol interaktif
+- Mengambil nilai input dari form
+- Menggunakan event `submit` dan `keyup`
+- Mencegah reload halaman dengan JavaScript
+- Membuat validasi form sederhana
+- Membangun form login dasar
 
-## 1️⃣ Apa itu DOM?
+## 1️⃣ Apa itu Form & Event Handling?
 
-**DOM (Document Object Model)** adalah representasi **struktur HTML dalam bentuk objek** yang bisa diakses dan dimanipulasi oleh JavaScript.
+**📘 Penjelasan**
+**Form** digunakan untuk menerima input dari user, seperti:
 
-📌 Dengan DOM, JavaScript bisa:
+- Username
+- Password
+- Email
 
-- Mengubah teks
-- Mengubah warna
-- Menambah / menghapus elemen
-- Merespon event (klik, input)
+**Event handling** adalah cara JavaScript merespons aksi user:
 
-**🧪 Praktik Awal: HTML Tanpa JavaScript**
+- Mengetik
+- Klik
+- Submit form
 
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h1 id="judul">Halo Dunia</h1>
-  </body>
-</html>
-```
+📌 Tanpa event handling, form hanya mengirim data tanpa kontrol logika.
 
-📌 Teks masih statis
+## 2️⃣ Mengambil Value Input
 
-## 2️⃣ document.getElementById()
-
-Digunakan untuk mengambil **satu elemen berdasarkan** `id`.
+Untuk mengambil nilai dari input, gunakan properti `.value`.
 
 ```js
-document.getElementById("id");
+input.value;
 ```
 
-**🧪 Praktik 1: Ambil Elemen dengan ID**
+**🧪 Praktik 1: Ambil Value Input**
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
-    <h1 id="judul">Belajar DOM</h1>
+    <input type="text" id="nama" placeholder="Masukkan nama" />
+    <button id="btn">Tampilkan</button>
 
     <script>
-      let elemen = document.getElementById("judul");
-      console.log(elemen);
-    </script>
-  </body>
-</html>
-```
-
-## 3️⃣ querySelector()
-
-Digunakan untuk mengambil elemen menggunakan **selector CSS** (`id`, `class`, `tag`).
-
-```js
-document.querySelector("selector");
-```
-
-**🧪 Praktik 2: querySelector**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <p class="teks">Ini paragraf</p>
-
-    <script>
-      let paragraf = document.querySelector(".teks");
-      console.log(paragraf);
-    </script>
-  </body>
-</html>
-```
-
-## 4️⃣ Mengubah Text HTML
-
-Beberapa properti penting:
-
-- `innerText`
-- `innerHTML`
-
-**🧪 Praktik 3: Ubah Teks**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h2 id="judul">Teks Lama</h2>
-
-    <script>
-      let judul = document.getElementById("judul");
-      judul.innerText = "Teks Baru dari JavaScript";
-    </script>
-  </body>
-</html>
-```
-
-## 5️⃣ Mengubah Style HTML
-
-JavaScript bisa mengubah CSS secara langsung melalui `.style`.
-
-**🧪 Praktik 4: Ubah Warna & Ukuran**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h2 id="judul">Belajar Style DOM</h2>
-
-    <script>
-      let judul = document.getElementById("judul");
-
-      judul.style.color = "blue";
-      judul.style.fontSize = "30px";
-    </script>
-  </body>
-</html>
-```
-
-## 6️⃣ Event: onclick
-
-Event adalah **aksi yang dilakukan user** (klik, hover, input).
-`onclick` dijalankan saat elemen diklik.
-
-**🧪 Praktik 5: onclick**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <button onclick="ubahTeks()">Klik Saya</button>
-    <p id="teks">Teks Awal</p>
-
-    <script>
-      function ubahTeks() {
-        document.getElementById("teks").innerText = "Teks Berubah!";
-      }
-    </script>
-  </body>
-</html>
-```
-
-## 7️⃣ Event: addEventListener()
-
-Cara **lebih rapi dan profesional** untuk menangani event.
-
-```js
-element.addEventListener("event", function)
-```
-
-**🧪 Praktik 6: addEventListener**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <button id="btn">Klik Saya</button>
-    <p id="teks">Belum diklik</p>
-
-    <script>
+      let inputNama = document.getElementById("nama");
       let tombol = document.getElementById("btn");
-      let teks = document.getElementById("teks");
 
       tombol.addEventListener("click", function () {
-        teks.innerText = "Sudah diklik!";
+        console.log(inputNama.value);
       });
     </script>
   </body>
 </html>
 ```
 
-## 8️⃣ Studi Kasus 1: Tombol Ubah Teks
+👉 Ketik nama → klik tombol → lihat di console
+
+## 3️⃣ Event submit
+
+**📘 Penjelasan**
+
+Event `submit` terjadi saat form dikirim.
+
+📌 Secara default:
+
+- Form akan **reload halaman**
+
+Untuk mencegah reload:
+
+```js
+event.preventDefault();
+```
+
+**🧪 Praktik 2: Event submit Dasar**
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
-    <h3 id="judul">Teks Awal</h3>
-    <button id="ubah">Ubah Teks</button>
+    <form id="formLogin">
+      <input type="text" id="username" placeholder="Username" />
+      <button type="submit">Login</button>
+    </form>
 
     <script>
-      let judul = document.getElementById("judul");
-      let tombol = document.getElementById("ubah");
+      let form = document.getElementById("formLogin");
 
-      tombol.addEventListener("click", function () {
-        judul.innerText = "Teks Berhasil Diubah!";
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        console.log("Form disubmit");
       });
     </script>
   </body>
 </html>
 ```
 
-## 9️⃣ Studi Kasus 2: Tombol Ganti Warna
+## 4️⃣ Event keyup
+
+**📘 Penjelasan**
+
+Event `keyup` dijalankan setiap kali user **melepas tombol keyboard**.
+
+📌 Cocok untuk:
+
+- Validasi real-time
+- Menampilkan teks langsung
+
+**🧪 Praktik 3: keyup**
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
-    <h3 id="judul">Ganti Warna Saya</h3>
-    <button id="merah">Merah</button>
-    <button id="biru">Biru</button>
+    <input type="text" id="nama" placeholder="Ketik sesuatu..." />
+    <p id="hasil"></p>
 
     <script>
-      let judul = document.getElementById("judul");
+      let input = document.getElementById("nama");
+      let hasil = document.getElementById("hasil");
 
-      document.getElementById("merah").addEventListener("click", function () {
-        judul.style.color = "red";
-      });
-
-      document.getElementById("biru").addEventListener("click", function () {
-        judul.style.color = "blue";
+      input.addEventListener("keyup", function () {
+        hasil.innerText = input.value;
       });
     </script>
   </body>
 </html>
 ```
 
-## 🧠 Latihan Mandiri (Wajib)
+📌 Teks akan muncul secara realtime
 
-1️⃣ Buat:
+## 5️⃣ Validasi Form Sederhana
 
-- Tombol ubah ukuran teks
+**📘 Penjelasan**
 
-2️⃣ Buat:
+Validasi digunakan untuk memastikan:
 
-- Tombol sembunyikan & tampilkan teks
+- Input tidak kosong
+- Data sesuai aturan
+
+📌 Contoh validasi dasar:
+
+- Username tidak boleh kosong
+- Password minimal 6 karakter
+
+**🧪 Praktik 4: Validasi Input Kosong**
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <form id="form">
+      <input type="text" id="username" placeholder="Username" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      let form = document.getElementById("form");
+      let username = document.getElementById("username");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (username.value === "") {
+          alert("Username tidak boleh kosong!");
+        } else {
+          alert("Form berhasil dikirim");
+        }
+      });
+    </script>
+  </body>
+</html>
+```
+
+## 6️⃣ Studi Kasus 1: Form Login Sederhana
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3>Login</h3>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" /><br /><br />
+      <input type="password" id="password" placeholder="Password" /><br /><br />
+      <button type="submit">Login</button>
+    </form>
+
+    <script>
+      let form = document.getElementById("loginForm");
+      let username = document.getElementById("username");
+      let password = document.getElementById("password");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (username.value === "" || password.value === "") {
+          alert("Username dan Password wajib diisi!");
+        } else {
+          alert("Login berhasil!");
+          console.log("Username:", username.value);
+          console.log("Password:", password.value);
+        }
+      });
+    </script>
+  </body>
+</html>
+```
+
+## 7️⃣ Studi Kasus 2: Validasi Realtime (keyup)
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <input type="text" id="username" placeholder="Username" />
+    <p id="info"></p>
+
+    <script>
+      let username = document.getElementById("username");
+      let info = document.getElementById("info");
+
+      username.addEventListener("keyup", function () {
+        if (username.value === "") {
+          info.innerText = "Username tidak boleh kosong";
+          info.style.color = "red";
+        } else {
+          info.innerText = "Username valid";
+          info.style.color = "green";
+        }
+      });
+    </script>
+  </body>
+</html>
+```
+
+## 🧠 Latihan Mandiri
+
+1️⃣ Buat form:
+
+- Input email
+- Validasi tidak boleh kosong
+
+2️⃣ Tambahkan:
+
+- Validasi password minimal 6 karakter
 
 3️⃣ Gunakan:
 
-- addEventListener (wajib)
+- submit
+- keyup
+- addEventListener
