@@ -1,272 +1,240 @@
-# 🟦 Modul 6 Array & Object di JavaScript
+# 🟦 Modul 7 DOM (Document Object Model)
 
 **🎯 Tujuan Pembelajaran**
 
 Setelah pertemuan ini, peserta mampu:
 
-- Mengelola banyak data menggunakan array
-- Mengakses dan memanipulasi data array
-- Menggunakan method array umum
-- Menyimpan data kompleks menggunakan object
-- Menerapkan array & object pada studi kasus nyata
+- Memahami konsep DOM
+- Mengambil elemen HTML menggunakan JavaScript
+- Mengubah teks dan style HTML
+- Menggunakan event untuk interaksi user
+- Membuat tombol interaktif
 
-## 1️⃣ Apa itu Array?
+## 1️⃣ Apa itu DOM?
 
-**Array** adalah tipe data untuk **menyimpan banyak nilai dalam satu variabel**.
+**DOM (Document Object Model)** adalah representasi **struktur HTML dalam bentuk objek** yang bisa diakses dan dimanipulasi oleh JavaScript.
+
+📌 Dengan DOM, JavaScript bisa:
+
+- Mengubah teks
+- Mengubah warna
+- Menambah / menghapus elemen
+- Merespon event (klik, input)
+
+**🧪 Praktik Awal: HTML Tanpa JavaScript**
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1 id="judul">Halo Dunia</h1>
+  </body>
+</html>
+```
+
+📌 Teks masih statis
+
+## 2️⃣ document.getElementById()
+
+Digunakan untuk mengambil **satu elemen berdasarkan** `id`.
 
 ```js
-let nama = ["Andi", "Budi", "Siti"];
+document.getElementById("id");
 ```
 
-📌 Cocok untuk:
-
-- Daftar siswa
-- List produk
-- Kumpulan nilai
-
-**🧪 Praktik 1: Membuat Array**
+**🧪 Praktik 1: Ambil Elemen dengan ID**
 
 ```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1 id="judul">Belajar DOM</h1>
 
-  console.log(siswa);
-</script>
+    <script>
+      let elemen = document.getElementById("judul");
+      console.log(elemen);
+    </script>
+  </body>
+</html>
 ```
 
-## 2️⃣ Index Array
+## 3️⃣ querySelector()
 
-Array menggunakan **index** (dimulai dari 0).
-
-```txt
-["Andi", "Budi", "Siti"]
-   0       1        2
-```
-
-**🧪 Praktik 2: Mengakses Index Array**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  console.log(siswa[0]);
-  console.log(siswa[1]);
-  console.log(siswa[2]);
-</script>
-```
-
-**🧪 Praktik 3: Mengubah Data Array**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  siswa[1] = "Rina";
-
-  console.log(siswa);
-</script>
-```
-
-## 3️⃣ Method Array Dasar
-
-### 🔹 A. push()
-
-Menambahkan data ke **akhir array**.
-
-**🧪 Praktik 4: push()**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi"];
-
-  siswa.push("Siti");
-
-  console.log(siswa);
-</script>
-```
-
-### 🔹 B. pop()
-
-Menghapus data **terakhir** dari array.
-
-**🧪 Praktik 5: pop()**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  siswa.pop();
-
-  console.log(siswa);
-</script>
-```
-
-### 🔹 C. length
-
-Mengetahui **jumlah data** dalam array.
-
-**🧪 Praktik 6: length**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  console.log("Jumlah siswa:", siswa.length);
-</script>
-```
-
-## 4️⃣ Looping Array: forEach & map
-
-### 🔹 A. forEach()
-
-Digunakan untuk **menampilkan atau memproses setiap data**.
-
-**🧪 Praktik 7: forEach()**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  siswa.forEach(function (nama, index) {
-    console.log(index + 1 + ". " + nama);
-  });
-</script>
-```
-
-### 🔹 B. map()
-
-Digunakan untuk **membuat array baru** dari array lama.
-
-**🧪 Praktik 8: map()**
-
-```html
-<script>
-  let angka = [1, 2, 3, 4];
-
-  let kuadrat = angka.map(function (nilai) {
-    return nilai * nilai;
-  });
-
-  console.log(kuadrat);
-</script>
-```
-
-## 5️⃣ Studi Kasus 1: Daftar Nama Siswa
-
-Mengelola dan menampilkan data siswa.
-
-**🧪 Praktik 9: Daftar Siswa**
-
-```html
-<script>
-  let siswa = ["Andi", "Budi", "Siti"];
-
-  siswa.push("Rina");
-
-  siswa.forEach(function (nama, index) {
-    console.log(index + 1 + ". " + nama);
-  });
-
-  console.log("Total siswa:", siswa.length);
-</script>
-```
-
-## 6️⃣ Apa itu Object?
-
-**Object** digunakan untuk menyimpan data dengan **key dan value**.
+Digunakan untuk mengambil elemen menggunakan **selector CSS** (`id`, `class`, `tag`).
 
 ```js
-let produk = {
-  nama: "Laptop",
-  harga: 8000000,
-};
+document.querySelector("selector");
 ```
 
-📌 Cocok untuk data nyata:
-
-- Produk
-- User
-- Profil
-
-**🧪 Praktik 10: Object Dasar**
+**🧪 Praktik 2: querySelector**
 
 ```html
-<script>
-  let produk = {
-    nama: "Laptop",
-    harga: 8000000,
-    stok: 5,
-  };
+<!DOCTYPE html>
+<html>
+  <body>
+    <p class="teks">Ini paragraf</p>
 
-  console.log(produk);
-</script>
+    <script>
+      let paragraf = document.querySelector(".teks");
+      console.log(paragraf);
+    </script>
+  </body>
+</html>
 ```
 
-## 7️⃣ Mengakses & Mengubah Object
+## 4️⃣ Mengubah Text HTML
 
-**🧪 Praktik 11: Akses Object**
+Beberapa properti penting:
+
+- `innerText`
+- `innerHTML`
+
+**🧪 Praktik 3: Ubah Teks**
 
 ```html
-<script>
-  let produk = {
-    nama: "Laptop",
-    harga: 8000000,
-    stok: 5,
-  };
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2 id="judul">Teks Lama</h2>
 
-  console.log(produk.nama);
-  console.log(produk.harga);
-</script>
+    <script>
+      let judul = document.getElementById("judul");
+      judul.innerText = "Teks Baru dari JavaScript";
+    </script>
+  </body>
+</html>
 ```
 
-**🧪 Praktik 12: Ubah Object**
+## 5️⃣ Mengubah Style HTML
+
+JavaScript bisa mengubah CSS secara langsung melalui `.style`.
+
+**🧪 Praktik 4: Ubah Warna & Ukuran**
 
 ```html
-<script>
-  let produk = {
-    nama: "Laptop",
-    harga: 8000000,
-    stok: 5,
-  };
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2 id="judul">Belajar Style DOM</h2>
 
-  produk.stok = 10;
+    <script>
+      let judul = document.getElementById("judul");
 
-  console.log(produk);
-</script>
+      judul.style.color = "blue";
+      judul.style.fontSize = "30px";
+    </script>
+  </body>
+</html>
 ```
 
-## 8️⃣ Studi Kasus 2: Data Produk (Object)
+## 6️⃣ Event: onclick
 
-Menyimpan dan menampilkan data produk.
+Event adalah **aksi yang dilakukan user** (klik, hover, input).
+`onclick` dijalankan saat elemen diklik.
 
-**🧪 Praktik 13: Data Produk**
+**🧪 Praktik 5: onclick**
 
 ```html
-<script>
-  let produk = {
-    nama: "Smartphone",
-    harga: 3000000,
-    stok: 20,
-    tersedia: true,
-  };
+<!DOCTYPE html>
+<html>
+  <body>
+    <button onclick="ubahTeks()">Klik Saya</button>
+    <p id="teks">Teks Awal</p>
 
-  console.log("Nama Produk:", produk.nama);
-  console.log("Harga:", produk.harga);
-  console.log("Stok:", produk.stok);
-  console.log("Tersedia:", produk.tersedia);
-</script>
+    <script>
+      function ubahTeks() {
+        document.getElementById("teks").innerText = "Teks Berubah!";
+      }
+    </script>
+  </body>
+</html>
+```
+
+## 7️⃣ Event: addEventListener()
+
+Cara **lebih rapi dan profesional** untuk menangani event.
+
+```js
+element.addEventListener("event", function)
+```
+
+**🧪 Praktik 6: addEventListener**
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <button id="btn">Klik Saya</button>
+    <p id="teks">Belum diklik</p>
+
+    <script>
+      let tombol = document.getElementById("btn");
+      let teks = document.getElementById("teks");
+
+      tombol.addEventListener("click", function () {
+        teks.innerText = "Sudah diklik!";
+      });
+    </script>
+  </body>
+</html>
+```
+
+## 8️⃣ Studi Kasus 1: Tombol Ubah Teks
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3 id="judul">Teks Awal</h3>
+    <button id="ubah">Ubah Teks</button>
+
+    <script>
+      let judul = document.getElementById("judul");
+      let tombol = document.getElementById("ubah");
+
+      tombol.addEventListener("click", function () {
+        judul.innerText = "Teks Berhasil Diubah!";
+      });
+    </script>
+  </body>
+</html>
+```
+
+## 9️⃣ Studi Kasus 2: Tombol Ganti Warna
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3 id="judul">Ganti Warna Saya</h3>
+    <button id="merah">Merah</button>
+    <button id="biru">Biru</button>
+
+    <script>
+      let judul = document.getElementById("judul");
+
+      document.getElementById("merah").addEventListener("click", function () {
+        judul.style.color = "red";
+      });
+
+      document.getElementById("biru").addEventListener("click", function () {
+        judul.style.color = "blue";
+      });
+    </script>
+  </body>
+</html>
 ```
 
 ## 🧠 Latihan Mandiri (Wajib)
 
-1️⃣ Buat array:
+1️⃣ Buat:
 
-- Daftar 5 hobi
+- Tombol ubah ukuran teks
 
-2️⃣ Tambahkan & hapus data array
+2️⃣ Buat:
 
-3️⃣ Buat object:
+- Tombol sembunyikan & tampilkan teks
 
-- Data diri (nama, umur, pekerjaan)
+3️⃣ Gunakan:
 
-4️⃣ Tampilkan semua data ke console
+- addEventListener (wajib)
