@@ -1,213 +1,169 @@
-# 🟦 Modul 9 JavaScript & Web Storage (localStorage)
+# 🟦 Modul 10 Mini Project JavaScript (Ujian Akhir)
 
 **🎯 Tujuan Pembelajaran**
 
-Setelah pertemuan ini, peserta mampu:
+Pada akhir pertemuan ini, peserta mampu:
 
-- Memahami konsep penyimpanan data di browser
-- Menggunakan `localStorage`
-- Menggunakan `setItem`, `getItem`, `removeItem`
-- Memahami dan menggunakan JSON
-- Membuat fitur simpan data sederhana
-- Membangun to-do list berbasis localStorage
+- Menggabungkan **DOM, Function, dan Event**
+- Menyelesaikan mini project mandiri
+- Menulis kode JavaScript sendiri tanpa menyalin
 
-## 1️⃣ Apa itu Web Storage?
+## ✅ PROJECT 1 — TO-DO LIST
 
-**Web Storage** adalah fitur browser untuk **menyimpan data di sisi client (browser)**.
+**🎯 Fitur Wajib**
 
-📌 Data akan:
-
-- Tetap tersimpan meskipun browser direfresh
-- Hilang jika dihapus manual atau lewat kode
-
-Jenis Web Storage:
-
-- `localStorage` → data **tersimpan permanen**
-- `sessionStorage` → data hilang saat tab ditutup
-
-➡️ Di pertemuan ini kita fokus ke **localStorage**
-
-## 2️⃣ Mengenal localStorage
-
-`localStorage` menyimpan data dalam bentuk **key – value** (string).
-
-```js
-localStorage.setItem("key", "value");
-```
-
-**🧪 Praktik 1: Simpan Data ke localStorage**
-
-```html
-<script>
-  localStorage.setItem("nama", "Andi");
-</script>
-```
-
-👉 Buka **Inspect → Application → Local Storage**
-
-## 3️⃣ setItem() & getItem()
-
-- `setItem(key, value)` → menyimpan data
-- `getItem(key)` → mengambil data
-
-**🧪 Praktik 2: Ambil Data dari localStorage**
-
-```html
-<script>
-  localStorage.setItem("nama", "Siti");
-
-  let nama = localStorage.getItem("nama");
-  console.log(nama);
-</script>
-```
-
-📌 Refresh halaman → data masih ada
-
-## 4️⃣ removeItem()
-
-Digunakan untuk **menghapus data tertentu**.
-
-```js
-localStorage.removeItem("key");
-```
-
-**🧪 Praktik 3: Hapus Data**
-
-```html
-<script>
-  localStorage.removeItem("nama");
-</script>
-```
-
-## 5️⃣ Mengapa Perlu JSON?
-
-`localStorage` **hanya bisa menyimpan string**.
-
-❌ Tidak bisa langsung simpan:
-
-- Array
-- Object
-
-Solusinya → **JSON**
-
-## 6️⃣ JSON.stringify() & JSON.parse()
-
-| Fungsi             | Kegunaan        |
-| ------------------ | --------------- |
-| `JSON.stringify()` | Object → String |
-| `JSON.parse()`     | String → Object |
-
-**🧪 Praktik 4: JSON.stringify()**
-
-```html
-<script>
-  let user = {
-    nama: "Budi",
-    umur: 22,
-  };
-
-  localStorage.setItem("user", JSON.stringify(user));
-</script>
-```
-
-**🧪 Praktik 5: JSON.parse()**
-
-```html
-<script>
-  let dataUser = JSON.parse(localStorage.getItem("user"));
-  console.log(dataUser.nama);
-  console.log(dataUser.umur);
-</script>
-```
-
-## 7️⃣ Studi Kasus 1: Simpan Nama User
+- Input tugas
+- Tombol tambah
+- Menampilkan daftar tugas
 
 ```html
 <!DOCTYPE html>
 <html>
+  <head>
+    <title>To-do List</title>
+  </head>
   <body>
-    <input type="text" id="nama" placeholder="Masukkan nama" />
-    <button id="simpan">Simpan</button>
-    <p id="hasil"></p>
+    <h2>To-do List</h2>
 
-    <script>
-      let inputNama = document.getElementById("nama");
-      let tombol = document.getElementById("simpan");
-      let hasil = document.getElementById("hasil");
-
-      // tampilkan data jika ada
-      let namaTersimpan = localStorage.getItem("nama");
-      if (namaTersimpan) {
-        hasil.innerText = "Halo, " + namaTersimpan;
-      }
-
-      tombol.addEventListener("click", function () {
-        localStorage.setItem("nama", inputNama.value);
-        hasil.innerText = "Halo, " + inputNama.value;
-      });
-    </script>
-  </body>
-</html>
-```
-
-📌 Refresh halaman → nama tetap muncul
-
-## 8️⃣ Studi Kasus 2: To-do List Sederhana
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h3>To-do List</h3>
-
-    <input type="text" id="todoInput" placeholder="Tambah tugas" />
+    <input type="text" id="todoInput" placeholder="Tulis tugas" />
     <button id="addBtn">Tambah</button>
 
     <ul id="todoList"></ul>
 
     <script>
-      let input = document.getElementById("todoInput");
-      let tombol = document.getElementById("addBtn");
-      let list = document.getElementById("todoList");
+      // 1. Ambil semua elemen DOM yang dibutuhkan
 
-      let todos = JSON.parse(localStorage.getItem("todos")) || [];
+      // 2. Buat function untuk:
+      //    - mengambil value input
+      //    - membuat elemen <li>
+      //    - menambahkan <li> ke <ul>
 
-      function renderTodo() {
-        list.innerHTML = "";
-        todos.forEach(function (todo, index) {
-          let li = document.createElement("li");
-          li.innerText = todo;
-          list.appendChild(li);
-        });
-      }
+      // 3. Tambahkan event click pada tombol
+      //    - panggil function yang sudah dibuat
 
-      renderTodo();
-
-      tombol.addEventListener("click", function () {
-        if (input.value !== "") {
-          todos.push(input.value);
-          localStorage.setItem("todos", JSON.stringify(todos));
-          input.value = "";
-          renderTodo();
-        }
-      });
+      // 4. Reset input setelah tugas ditambahkan
     </script>
   </body>
 </html>
 ```
 
-📌 Tutup & buka ulang browser → data tetap ada
+## ✅ PROJECT 2 — KALKULATOR
 
-## 🧠 Latihan Mandiri
+**🎯 Fitur Wajib**
 
-1️⃣ Simpan:
+- Input angka 1 dan angka 2
+- Operasi + − × ÷
+- Tampilkan hasil
 
-- Email user ke localStorage
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Kalkulator</h2>
 
-2️⃣ Buat:
+    <input type="number" id="angka1" />
+    <input type="number" id="angka2" />
 
-- Tombol hapus semua data (`localStorage.clear()`)
+    <button id="btnTambah">+</button>
+    <button id="btnKurang">-</button>
+    <button id="btnKali">×</button>
+    <button id="btnBagi">÷</button>
 
-3️⃣ Kembangkan:
+    <p id="hasil"></p>
 
-- To-do list dengan tombol hapus per item
+    <script>
+      // 1. Ambil semua elemen input, tombol, dan hasil
+
+      // 2. Buat function untuk:
+      //    - tambah
+      //    - kurang
+      //    - kali
+      //    - bagi
+
+      // 3. Pastikan input diubah ke Number
+
+      // 4. Tambahkan event click ke masing-masing tombol
+      //    - panggil function sesuai operasi
+    </script>
+  </body>
+</html>
+```
+
+## ✅ PROJECT 3 — GAME TEBAK ANGKA
+
+**🎯 Fitur Wajib**
+
+- Angka random 1–10
+- Input tebakan
+- Feedback benar / salah
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Game Tebak Angka</h2>
+
+    <input type="number" id="tebakan" />
+    <button id="cekBtn">Cek</button>
+
+    <p id="hasil"></p>
+
+    <script>
+      // 1. Buat angka random antara 1 sampai 10
+
+      // 2. Ambil input, tombol, dan elemen hasil
+
+      // 3. Tambahkan event click pada tombol
+
+      // 4. Di dalam event:
+      //    - ambil nilai input
+      //    - bandingkan dengan angka random
+      //    - tampilkan hasil BENAR atau SALAH
+    </script>
+  </body>
+</html>
+```
+
+## ✅ PROJECT 4 — FORM LOGIN DENGAN VALIDASI
+
+**🎯 Fitur Wajib**
+
+- Input username & password
+- Validasi input kosong
+- Pesan error / sukses
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>Login</h2>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" /><br /><br />
+      <input type="password" id="password" placeholder="Password" /><br /><br />
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="info"></p>
+
+    <script>
+      // 1. Ambil form dan semua input
+
+      // 2. Tambahkan event submit ke form
+
+      // 3. Gunakan preventDefault agar halaman tidak reload
+
+      // 4. Lakukan validasi:
+      //    - jika ada input kosong → tampilkan pesan error
+      //    - jika semua terisi → tampilkan pesan sukses
+    </script>
+  </body>
+</html>
+```
+
+## 🧠 BONUS (Opsional)
+
+- ⭐ Tambahkan localStorage
+- ⭐ Tambahkan tombol reset
+- ⭐ Tambahkan CSS
+- ⭐ Pisahkan file script.js
