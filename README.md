@@ -1,172 +1,194 @@
-# 🟦 Modul 8 Form & Event Handling di JavaScript
+# 🟦 Modul 9 JavaScript & Web Storage (localStorage)
 
 **🎯 Tujuan Pembelajaran**
 
 Setelah pertemuan ini, peserta mampu:
 
-- Mengambil nilai input dari form
-- Menggunakan event `submit` dan `keyup`
-- Mencegah reload halaman dengan JavaScript
-- Membuat validasi form sederhana
-- Membangun form login dasar
+- Memahami konsep penyimpanan data di browser
+- Menggunakan `localStorage`
+- Menggunakan `setItem`, `getItem`, `removeItem`
+- Memahami dan menggunakan JSON
+- Membuat fitur simpan data sederhana
+- Membangun to-do list berbasis localStorage
 
-## 1️⃣ Apa itu Form & Event Handling?
+## 1️⃣ Apa itu Web Storage?
 
-**📘 Penjelasan**
-**Form** digunakan untuk menerima input dari user, seperti:
+**Web Storage** adalah fitur browser untuk **menyimpan data di sisi client (browser)**.
 
-- Username
-- Password
-- Email
+📌 Data akan:
 
-**Event handling** adalah cara JavaScript merespons aksi user:
+- Tetap tersimpan meskipun browser direfresh
+- Hilang jika dihapus manual atau lewat kode
 
-- Mengetik
-- Klik
-- Submit form
+Jenis Web Storage:
 
-📌 Tanpa event handling, form hanya mengirim data tanpa kontrol logika.
+- `localStorage` → data **tersimpan permanen**
+- `sessionStorage` → data hilang saat tab ditutup
 
-## 2️⃣ Mengambil Value Input
+➡️ Di pertemuan ini kita fokus ke **localStorage**
 
-Untuk mengambil nilai dari input, gunakan properti `.value`.
+## 2️⃣ Mengenal localStorage
+
+`localStorage` menyimpan data dalam bentuk **key – value** (string).
 
 ```js
-input.value;
+localStorage.setItem("key", "value");
 ```
 
-**🧪 Praktik 1: Ambil Value Input**
+**🧪 Praktik 1: Simpan Data ke localStorage**
+
+```html
+<script>
+  localStorage.setItem("nama", "Andi");
+</script>
+```
+
+👉 Buka **Inspect → Application → Local Storage**
+
+## 3️⃣ setItem() & getItem()
+
+- `setItem(key, value)` → menyimpan data
+- `getItem(key)` → mengambil data
+
+**🧪 Praktik 2: Ambil Data dari localStorage**
+
+```html
+<script>
+  localStorage.setItem("nama", "Siti");
+
+  let nama = localStorage.getItem("nama");
+  console.log(nama);
+</script>
+```
+
+📌 Refresh halaman → data masih ada
+
+## 4️⃣ removeItem()
+
+Digunakan untuk **menghapus data tertentu**.
+
+```js
+localStorage.removeItem("key");
+```
+
+**🧪 Praktik 3: Hapus Data**
+
+```html
+<script>
+  localStorage.removeItem("nama");
+</script>
+```
+
+## 5️⃣ Mengapa Perlu JSON?
+
+`localStorage` **hanya bisa menyimpan string**.
+
+❌ Tidak bisa langsung simpan:
+
+- Array
+- Object
+
+Solusinya → **JSON**
+
+## 6️⃣ JSON.stringify() & JSON.parse()
+
+| Fungsi             | Kegunaan        |
+| ------------------ | --------------- |
+| `JSON.stringify()` | Object → String |
+| `JSON.parse()`     | String → Object |
+
+**🧪 Praktik 4: JSON.stringify()**
+
+```html
+<script>
+  let user = {
+    nama: "Budi",
+    umur: 22,
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+</script>
+```
+
+**🧪 Praktik 5: JSON.parse()**
+
+```html
+<script>
+  let dataUser = JSON.parse(localStorage.getItem("user"));
+  console.log(dataUser.nama);
+  console.log(dataUser.umur);
+</script>
+```
+
+## 7️⃣ Studi Kasus 1: Simpan Nama User
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
     <input type="text" id="nama" placeholder="Masukkan nama" />
-    <button id="btn">Tampilkan</button>
-
-    <script>
-      let inputNama = document.getElementById("nama");
-      let tombol = document.getElementById("btn");
-
-      tombol.addEventListener("click", function () {
-        console.log(inputNama.value);
-      });
-    </script>
-  </body>
-</html>
-```
-
-👉 Ketik nama → klik tombol → lihat di console
-
-## 3️⃣ Event submit
-
-**📘 Penjelasan**
-
-Event `submit` terjadi saat form dikirim.
-
-📌 Secara default:
-
-- Form akan **reload halaman**
-
-Untuk mencegah reload:
-
-```js
-event.preventDefault();
-```
-
-**🧪 Praktik 2: Event submit Dasar**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <form id="formLogin">
-      <input type="text" id="username" placeholder="Username" />
-      <button type="submit">Login</button>
-    </form>
-
-    <script>
-      let form = document.getElementById("formLogin");
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        console.log("Form disubmit");
-      });
-    </script>
-  </body>
-</html>
-```
-
-## 4️⃣ Event keyup
-
-**📘 Penjelasan**
-
-Event `keyup` dijalankan setiap kali user **melepas tombol keyboard**.
-
-📌 Cocok untuk:
-
-- Validasi real-time
-- Menampilkan teks langsung
-
-**🧪 Praktik 3: keyup**
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <input type="text" id="nama" placeholder="Ketik sesuatu..." />
+    <button id="simpan">Simpan</button>
     <p id="hasil"></p>
 
     <script>
-      let input = document.getElementById("nama");
+      let inputNama = document.getElementById("nama");
+      let tombol = document.getElementById("simpan");
       let hasil = document.getElementById("hasil");
 
-      input.addEventListener("keyup", function () {
-        hasil.innerText = input.value;
+      // tampilkan data jika ada
+      let namaTersimpan = localStorage.getItem("nama");
+      if (namaTersimpan) {
+        hasil.innerText = "Halo, " + namaTersimpan;
+      }
+
+      tombol.addEventListener("click", function () {
+        localStorage.setItem("nama", inputNama.value);
+        hasil.innerText = "Halo, " + inputNama.value;
       });
     </script>
   </body>
 </html>
 ```
 
-📌 Teks akan muncul secara realtime
+📌 Refresh halaman → nama tetap muncul
 
-## 5️⃣ Validasi Form Sederhana
-
-**📘 Penjelasan**
-
-Validasi digunakan untuk memastikan:
-
-- Input tidak kosong
-- Data sesuai aturan
-
-📌 Contoh validasi dasar:
-
-- Username tidak boleh kosong
-- Password minimal 6 karakter
-
-**🧪 Praktik 4: Validasi Input Kosong**
+## 8️⃣ Studi Kasus 2: To-do List Sederhana
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
-    <form id="form">
-      <input type="text" id="username" placeholder="Username" />
-      <button type="submit">Submit</button>
-    </form>
+    <h3>To-do List</h3>
+
+    <input type="text" id="todoInput" placeholder="Tambah tugas" />
+    <button id="addBtn">Tambah</button>
+
+    <ul id="todoList"></ul>
 
     <script>
-      let form = document.getElementById("form");
-      let username = document.getElementById("username");
+      let input = document.getElementById("todoInput");
+      let tombol = document.getElementById("addBtn");
+      let list = document.getElementById("todoList");
 
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
+      let todos = JSON.parse(localStorage.getItem("todos")) || [];
 
-        if (username.value === "") {
-          alert("Username tidak boleh kosong!");
-        } else {
-          alert("Form berhasil dikirim");
+      function renderTodo() {
+        list.innerHTML = "";
+        todos.forEach(function (todo, index) {
+          let li = document.createElement("li");
+          li.innerText = todo;
+          list.appendChild(li);
+        });
+      }
+
+      renderTodo();
+
+      tombol.addEventListener("click", function () {
+        if (input.value !== "") {
+          todos.push(input.value);
+          localStorage.setItem("todos", JSON.stringify(todos));
+          input.value = "";
+          renderTodo();
         }
       });
     </script>
@@ -174,81 +196,18 @@ Validasi digunakan untuk memastikan:
 </html>
 ```
 
-## 6️⃣ Studi Kasus 1: Form Login Sederhana
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <h3>Login</h3>
-
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Username" /><br /><br />
-      <input type="password" id="password" placeholder="Password" /><br /><br />
-      <button type="submit">Login</button>
-    </form>
-
-    <script>
-      let form = document.getElementById("loginForm");
-      let username = document.getElementById("username");
-      let password = document.getElementById("password");
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        if (username.value === "" || password.value === "") {
-          alert("Username dan Password wajib diisi!");
-        } else {
-          alert("Login berhasil!");
-          console.log("Username:", username.value);
-          console.log("Password:", password.value);
-        }
-      });
-    </script>
-  </body>
-</html>
-```
-
-## 7️⃣ Studi Kasus 2: Validasi Realtime (keyup)
-
-```html
-<!DOCTYPE html>
-<html>
-  <body>
-    <input type="text" id="username" placeholder="Username" />
-    <p id="info"></p>
-
-    <script>
-      let username = document.getElementById("username");
-      let info = document.getElementById("info");
-
-      username.addEventListener("keyup", function () {
-        if (username.value === "") {
-          info.innerText = "Username tidak boleh kosong";
-          info.style.color = "red";
-        } else {
-          info.innerText = "Username valid";
-          info.style.color = "green";
-        }
-      });
-    </script>
-  </body>
-</html>
-```
+📌 Tutup & buka ulang browser → data tetap ada
 
 ## 🧠 Latihan Mandiri
 
-1️⃣ Buat form:
+1️⃣ Simpan:
 
-- Input email
-- Validasi tidak boleh kosong
+- Email user ke localStorage
 
-2️⃣ Tambahkan:
+2️⃣ Buat:
 
-- Validasi password minimal 6 karakter
+- Tombol hapus semua data (`localStorage.clear()`)
 
-3️⃣ Gunakan:
+3️⃣ Kembangkan:
 
-- submit
-- keyup
-- addEventListener
+- To-do list dengan tombol hapus per item
