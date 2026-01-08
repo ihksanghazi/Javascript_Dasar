@@ -1,163 +1,70 @@
-# 🟦 Modul 11 DOM Lanjutan: Create Element
+# 🟦 Modul 12 DOM Lanjutan: Update & Delete Element
 
 **🎯 Tujuan Pembelajaran**
-
 Setelah pertemuan ini, siswa mampu:
 
-- Membuat elemen HTML **langsung dari JavaScript**
-- Melihat bagaimana **data muncul secara dinamis**
-- Memahami cara kerja website modern (sebelum backend & Laravel)
+- Mengubah isi elemen DOM (UPDATE)
+- Menghapus elemen DOM (DELETE)
+- Menggunakan event pada elemen yang dibuat lewat JavaScript
+- Memahami konsep **CRUD di frontend**
 
-⚠️ **JANGAN SKIP PRAKTIK**
-Kalau kamu cuma baca tanpa mengetik, **kamu akan bingung di materi selanjutnya**.
+## 1️⃣ Review Singkat (Agar Tidak Bingung)
 
-## 1️⃣ Konsep Penting Sebelum Mulai
+Sebelumnya (Pertemuan 11), kamu sudah bisa:
 
-Sebelum JavaScript bisa bekerja, **HTML HARUS ADA TERLEBIH DAHULU**.
+- Membuat elemen `<li>` dengan `createElement()`
+- Menampilkannya ke `<ul>` dengan `appendChild()`
 
-👉 JavaScript **tidak menciptakan halaman dari nol**
-👉 JavaScript **mengambil HTML, lalu memodifikasinya**
+Sekarang kita lanjutkan:
+➡️ **Mengubah data**
+➡️ **Menghapus data**
 
-Kalau elemen HTML tidak ada → JavaScript **tidak bisa apa-apa**
+📌 Inilah yang disebut **CRUD di frontend**:
+
+- Create → tambah data
+- Update → ubah data
+- Delete → hapus data
 
 ## 🧪 Praktik
 
-👉 **Buat file baru bernama** `index.html`
-👉 **Ketik kode di bawah ini PERSIS seperti ini**
-👉 **Jangan di-copy–paste, ketik manual**
+Sebelum masuk JavaScript, **pastikan HTML berikut ADA**.
+JavaScript hanya akan **mengambil & memodifikasi HTML ini**.
+
+👉 Buat file `index.html`
+👉 Gunakan struktur HTML berikut:
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
-    <title>DOM Lanjutan - Create Element</title>
+    <title>DOM Update & Delete</title>
   </head>
   <body>
-    <h3>Daftar Data</h3>
+    <h3>Daftar Tugas</h3>
 
-    <!-- Input untuk memasukkan data -->
-    <input type="text" id="inputData" placeholder="Masukkan data" />
+    <input type="text" id="inputData" placeholder="Masukkan tugas" />
+    <button id="btnTambah">Tambah</button>
 
-    <!-- Tombol untuk menambahkan data -->
-    <button id="btnTambah">Tambah Data</button>
-
-    <!-- UL ini akan diisi <li> lewat JavaScript -->
     <ul id="listData"></ul>
   </body>
 </html>
 ```
 
-📌 **PENTING – PAHAMI INI**:
+📌 `<ul id="listData">` adalah **wadah data dinamis**
+📌 Semua `<li>` akan dibuat oleh JavaScript
 
-- `<ul id="listData">` adalah **TARGET**
-- Semua data dari JavaScript **akan masuk ke sini**
+### Mengubah Isi Elemen (UPDATE)
 
-Kalau ID ini salah → **JavaScript tidak akan jalan**
+Mengubah isi elemen DOM bisa dilakukan dengan:
 
-### `document.createElement()`
+- `innerText`
+- Biasanya dipicu oleh **event klik**
 
-Sekarang kita mulai masuk ke JavaScript.
-`document.createElement()` digunakan untuk:
+📌 Contoh kasus kita:
 
-- Membuat elemen HTML baru
-- Elemen ini **BELUM tampil**
-- Elemen masih **di memori JavaScript**
+- Klik item → status berubah jadi **“Selesai”**
 
-👉 Sekarang Tambahkan `<script>` **DI BAWAH HTML TADI**
-👉 Ketik kode berikut:
-
-```html
-<script>
-  // Membuat elemen <li> baru menggunakan JavaScript
-  let itemBaru = document.createElement("li");
-
-  // Cek di console: elemen sudah ada, tapi belum tampil
-  console.log(itemBaru);
-</script>
-```
-
-📌 SEKARANG:
-
-1. Simpan file
-2. Buka di browser
-3. Tekan F12 → Console
-
-Kalau muncul <li></li> → **BERHASIL**
-
-### `innerText`
-
-Elemen sudah ada, tapi masih kosong.
-Sekarang kita isi **teks ke dalam elemen tersebut**.
-
-innerText biasanya diisi dari:
-
-- Input user
-- Data hasil proses
-
-👉 Sekarang Tambahkan kode di dalam <script> yang sama:
-
-```html
-<script>
-  // Mengisi teks ke dalam elemen <li>
-  itemBaru.innerText = "Contoh data dari JavaScript";
-
-  // Cek isi elemen setelah diberi teks
-  console.log(itemBaru);
-</script>
-```
-
-📌 Sekarang `<li>` sudah punya isi,
-❗ tapi **BELUM tampil di halaman**
-
-### `appendChild()`
-
-Agar elemen muncul di halaman, kita **HARUS memasukkannya ke HTML**.
-
-Di sinilah `appendChild()` digunakan.
-
-📌 Tanpa `appendChild()`:
-
-- Elemen tidak akan pernah terlihat
-
-👉 Sekarang Lanjutkan script yang sama:
-
-```html
-<script>
-  // Mengambil elemen <ul> dari HTML
-  let list = document.getElementById("listData");
-
-  // Memasukkan <li> ke dalam <ul>
-  list.appendChild(itemBaru);
-</script>
-```
-
-📌 **SEKARANG**:
-
-- Refresh halaman
-- Lihat list muncul di layar
-
-Kalau muncul → **SELAMAT, kamu baru membuat DOM dinamis**
-
-## Alur Berpikir yang WAJIB DIPAHAMI
-
-1. HTML menyediakan tempat (<ul>)
-2. JavaScript membuat elemen (<li>)
-3. JavaScript mengisi data
-4. JavaScript menampilkan ke HTML
-
-## Praktik Utama: Tambah Data dari Input (FINAL)
-
-🎯 **Tujuan**
-
-Sekarang kita gabungkan semuanya:
-
-- Input
-- Tombol
-- createElement
-- innerText
-- appendChild
-
-👉 Ganti seluruh `<script>` dengan kode berikut:
+👉 Tambahkan `<script>` di bawah HTML:
 
 ```html
 <script>
@@ -166,42 +73,123 @@ Sekarang kita gabungkan semuanya:
   let tombol = document.getElementById("btnTambah");
   let list = document.getElementById("listData");
 
-  // Event ketika tombol diklik
+  // Event tambah data
   tombol.addEventListener("click", function () {
-    // Ambil nilai dari input
     let nilai = input.value;
 
-    // Validasi: input tidak boleh kosong
     if (nilai === "") {
       alert("Input tidak boleh kosong");
       return;
     }
 
-    // Buat elemen <li> baru
+    // Buat elemen <li>
     let item = document.createElement("li");
-
-    // Isi <li> dengan data input
     item.innerText = nilai;
 
-    // Masukkan <li> ke dalam <ul>
-    list.appendChild(item);
+    // EVENT UPDATE:
+    // Saat item diklik, ubah teksnya
+    item.addEventListener("click", function () {
+      item.innerText = item.innerText + " (Selesai)";
+    });
 
-    // Kosongkan kembali input
+    list.appendChild(item);
     input.value = "";
   });
 </script>
 ```
 
-## 🧠 Tantangan
+📌 Sekarang COBA:
+
+- Tambah item
+- Klik item → teks berubah
+
+**➡️ Inilah UPDATE di frontend**
+
+### Menghapus Elemen (DELETE)
+
+Untuk menghapus elemen DOM, bisa gunakan:
+
+```js
+element.remove();
+```
+
+📌 Biasanya dipicu oleh:
+
+- Tombol hapus
+- Ikon delete
+- Event tertentu
+
+Contoh Kasus kita :
+
+- Setiap item punya tombol **Hapus**
+- Saat diklik → item **hilang dari halaman**
+
+👉 GANTI `<script>` dengan versi lengkap berikut:
+
+```html
+<script>
+  let input = document.getElementById("inputData");
+  let tombol = document.getElementById("btnTambah");
+  let list = document.getElementById("listData");
+
+  tombol.addEventListener("click", function () {
+    let nilai = input.value;
+
+    if (nilai === "") {
+      alert("Input tidak boleh kosong");
+      return;
+    }
+
+    // =========================
+    // CREATE
+    // =========================
+    let item = document.createElement("li");
+    item.innerText = nilai;
+
+    // =========================
+    // UPDATE (klik item)
+    // =========================
+    item.addEventListener("click", function () {
+      item.innerText = nilai + " (Selesai)";
+    });
+
+    // =========================
+    // DELETE (tombol hapus)
+    // =========================
+    let btnHapus = document.createElement("button");
+    btnHapus.innerText = "Hapus";
+
+    btnHapus.addEventListener("click", function () {
+      item.remove();
+    });
+
+    // Masukkan tombol hapus ke dalam item
+    item.appendChild(btnHapus);
+
+    // Masukkan item ke list
+    list.appendChild(item);
+
+    input.value = "";
+  });
+</script>
+```
+
+📌 COBA SEKARANG:
+
+- Tambah data
+- Klik item → status berubah
+- Klik tombol hapus → item hilang
+
+## 🧠 Latihan Mandiri
 
 1️⃣ Tambahkan:
 
-- Nomor urut otomatis
+- Konfirmasi sebelum hapus (`confirm()`)
 
-2️⃣ Klik item:
+2️⃣ Jika item sudah “Selesai”:
 
-- Ubah teks menjadi `(Dipilih)`
+- Tidak boleh diubah lagi
 
 3️⃣ Tambahkan:
 
-- Tombol reset semua data
+- Tombol “Reset Semua”
