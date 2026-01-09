@@ -1,202 +1,182 @@
-# 🟦 Modul 13 Asynchronous JavaScript: `setTimeout`
+# 🟦 Modul 14 Asynchronous JavaScript: `setInterval`
 
 **🎯 Tujuan Pembelajaran**
-Setelah pertemuan ini, siswa mampu:
+Setelah modul ini, siswa mampu:
 
-- Memahami perbedaan synchronous vs asynchronous
-- Mengetahui kenapa ada kode yang tidak berjalan langsung
-- Menggunakan setTimeout() untuk memberi delay
-- Memahami konsep menunggu respon server
+- Memahami kode yang **berjalan berulang berbasis waktu**
+- Menggunakan `setInterval()` untuk membuat timer
+- Menghentikan proses dengan `clearInterval()`
+- Memahami konsep **proses background & scheduler** (fondasi backend)
 
-**⚠️ Penting:**
-Kalau kamu tidak paham async, kamu **akan bingung** saat:
+**⚠️ Catatan penting:**
+Kalau kamu paham setInterval, kamu akan **lebih siap** menghadapi:
 
-- Fetch API
-- Backend
-- Laravel
-- Loading data
+- Proses background di backend
+- Job scheduler
+- Queue & cron job di Laravel
 
-## 1️⃣ Apa itu Synchronous vs Asynchronous?
+## 1️⃣ Apa itu `setInterval`?
 
-### 🔹 Synchronous (Berurutan)
+📘 **Penjelasan**
+`setInterval()` digunakan untuk:
 
-Kode dijalankan **satu per satu**, harus menunggu baris sebelumnya selesai.
+- Menjalankan kode **berulang-ulang**
+- Dengan **jarak waktu tertentu**
 
-Contoh logika:
+Berbeda dengan:
 
-1. Jalankan baris 1
-2. Selesai
-3. Jalankan baris 2
-
-📌 Cepat dipahami, tapi **tidak cocok** untuk:
-
-- Ambil data server
-- Proses berat
-- Delay waktu
-
-### 🔹 Asynchronous (Tidak Menunggu)
-
-Kode **tidak menunggu proses lama selesai**.
-Contoh Logika :
-
-1. Jalankan proses A (lama)
-2. Lanjutkan proses lain
-3. Nanti saat A selesai → baru diproses
-
-📌 Inilah cara kerja:
-
-- Website modern
-- API
-- Backend
-- Laravel
-
-## 2️⃣ Kenapa Perlu Asynchronous?
-
-**📘 Penjelasan**
-Bayangkan:
-
-- User klik tombol
-- Website ambil data dari server
-- Server butuh waktu 2–3 detik
-
-❓ Kalau website **menunggu tanpa async**:
-
-- Halaman freeze
-- User mengira website error
-
-✅ Solusi:
-
-- Tampilkan **loading**, lalu update data saat siap
-
-## 3️⃣ `setTimeout()`
-
-**📘 Penjelasan**
-`setTimeout()` digunakan untuk:
-
-- Menjalankan kode **setelah waktu tertentu**
-- Memberi **delay eksekusi**
+- `setTimeout()` → **jalan satu kali**
+- `setInterval()` → **jalan terus-menerus**
 
 Format dasar:
 
 ```js
-setTimeout(function () {
-  // kode dijalankan setelah delay
+setInterval(function () {
+  // kode yang diulang
 }, waktu_dalam_milidetik);
 ```
 
-📌 1 detik = **1000 ms**
+📌 1 detik = 1000 milidetik
+
+## 2️⃣ Kapan setInterval Digunakan?
+
+**📘 Penjelasan**
+Contoh penggunaan di dunia nyata:
+
+- Timer
+- Jam digital
+- Counter
+- Auto refresh data
+- Background process
 
 ## 🧪 Praktik
 
-👉 Buat file index.html
-👉 Ketik kode berikut manual
+👉 Buat file `index.html` dan ketik manual kode berikut
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Asynchronous JavaScript - setTimeout</title>
+    <title>Asynchronous JavaScript - setInterval</title>
   </head>
   <body>
-    <h3>Status</h3>
+    <h3>Timer</h3>
 
-    <!-- Teks ini akan diubah oleh JavaScript -->
-    <p id="statusText"></p>
+    <!-- Angka timer akan ditampilkan di sini -->
+    <p id="timer">0</p>
+
+    <!-- Tombol untuk menghentikan timer -->
+    <button id="stopBtn">Stop Timer</button>
   </body>
 </html>
 ```
 
-📌 `<p id="statusText">` adalah **target** yang akan diubah nanti.
+📌 `<p id="timer">` adalah **tempat counter ditampilkan**
+📌 Tombol **Stop Timer** akan dipakai untuk menghentikan proses
 
-👉 Sekarang Tambahkan `<script>` di bawah HTML:
-
-```html
-<script>
-  // Mengambil elemen <p> dari HTML
-  let status = document.getElementById("statusText");
-
-  // Menampilkan teks awal
-  status.innerText = "Loading...";
-</script>
-```
-
-📌 **COBA SEKARANG**:
-
-- Buka di browser
-- Teks “Loading…” muncul
-
-👉 Lanjutkan script yang sama:
+👉 Tambahkan `<script>` **di bawah HTML**:
 
 ```html
 <script>
-  let status = document.getElementById("statusText");
+  // ================================
+  // 1. Mengambil elemen dari HTML
+  // ================================
+  let timerText = document.getElementById("timer");
 
-  // Teks awal
-  status.innerText = "Loading...";
+  // ================================
+  // 2. Membuat variabel counter
+  // ================================
+  let counter = 0;
 
-  // Menjalankan kode setelah 3 detik
-  setTimeout(function () {
-    // Kode di dalam sini TIDAK dijalankan langsung
-    status.innerText = "Data berhasil dimuat";
-  }, 3000); // 3000 ms = 3 detik
+  // ================================
+  // 3. Menjalankan setInterval
+  // ================================
+  let interval = setInterval(function () {
+    // Counter bertambah 1 setiap 1 detik
+    counter++;
+
+    // Menampilkan counter ke HTML
+    timerText.innerText = counter;
+  }, 1000); // 1000 ms = 1 detik
 </script>
 ```
 
-📌 **COBA SEKARANG**:
+📌 COBA SEKARANG:
 
-1. Refresh halaman
-2. Perhatikan:
-   - Awalnya: Loading…
-   - Setelah 3 detik: Data berhasil dimuat
+1. Simpan file
+2. Buka di browser
+3. Angka akan bertambah setiap detik
 
-➡️ **Inilah asynchronous JavaScript**
+➡️ **Ini adalah proses asynchronous berulang**
 
-## 7️⃣ Penjelasan Alur
+## Menghentikan Proses: `clearInterval()`
 
-Urutan yang terjadi **BUKAN** ini:
+`setInterval()` akan berjalan **selamanya** jika tidak dihentikan.
 
-- Loading → tunggu → tampil
+Untuk menghentikannya, gunakan:
 
-Tapi ini:
+```js
+clearInterval(intervalID);
+```
 
-1. Loading ditampilkan
-2. setTimeout disiapkan
-3. JavaScript lanjut jalan
-4. Setelah 3 detik → callback dijalankan
+📌 `intervalID` adalah hasil dari `setInterval()`
 
-📌 **Callback** = function yang dijalankan belakangan
+## Praktik
 
-## 8️⃣ Simulasi Dunia Backend
+👉 Lengkapi script menjadi seperti ini:
 
-**📘 Penanaman Konsep Backend**
+```html
+<script>
+  let timerText = document.getElementById("timer");
+  let stopBtn = document.getElementById("stopBtn");
 
-- Menunggu respon server butuh waktu
+  let counter = 0;
 
-Simulasi:
+  // Menyimpan ID interval
+  let interval = setInterval(function () {
+    counter++;
+    timerText.innerText = counter;
+  }, 1000);
 
-- Loading… → request ke server
-- 3 detik → server kirim response
-- Data berhasil dimuat → response ditampilkan
+  // Event klik tombol Stop
+  stopBtn.addEventListener("click", function () {
+    // Menghentikan proses setInterval
+    clearInterval(interval);
+  });
+</script>
+```
 
-📌 Inilah yang akan kamu temui di:
+📌 COBA SEKARANG:
 
-- Fetch API
-- AJAX
-- Laravel Controller
-- API
+- Timer jalan
+- Klik **Stop Timer**
+- Angka berhenti bertambah
+
+➡️ **Inilah kontrol proses async**
+
+## Alur Berpikir
+
+1. setInterval disiapkan
+2. JavaScript tetap bisa menjalankan kode lain
+3. Setiap 1 detik → callback dijalankan
+4. clearInterval → proses dihentikan
+
+📌 JavaScript **tidak menunggu**, tapi **menjadwalkan**
 
 ## 🧠 Latihan Mandiri
 
 1️⃣ Ubah:
 
-- Delay menjadi 5 detik
+- Timer mulai dari 10
 
-2️⃣ Ubah teks:
+2️⃣ Tambahkan:
 
-- “Mengambil data…”
-- “Data siap digunakan”
+- Tombol **Start Timer**
 
 3️⃣ Tambahkan:
 
-- Tombol “Mulai Loading”
-  (setTimeout hanya berjalan saat tombol diklik)
+- Reset timer ke 0
+
+4️⃣ Tantangan:
+
+- Timer berhenti otomatis saat mencapai angka tertentu
