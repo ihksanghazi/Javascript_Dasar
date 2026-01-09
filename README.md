@@ -1,195 +1,202 @@
-# 🟦 Modul 12 DOM Lanjutan: Update & Delete Element
+# 🟦 Modul 13 Asynchronous JavaScript: `setTimeout`
 
 **🎯 Tujuan Pembelajaran**
 Setelah pertemuan ini, siswa mampu:
 
-- Mengubah isi elemen DOM (UPDATE)
-- Menghapus elemen DOM (DELETE)
-- Menggunakan event pada elemen yang dibuat lewat JavaScript
-- Memahami konsep **CRUD di frontend**
+- Memahami perbedaan synchronous vs asynchronous
+- Mengetahui kenapa ada kode yang tidak berjalan langsung
+- Menggunakan setTimeout() untuk memberi delay
+- Memahami konsep menunggu respon server
 
-## 1️⃣ Review Singkat (Agar Tidak Bingung)
+**⚠️ Penting:**
+Kalau kamu tidak paham async, kamu **akan bingung** saat:
 
-Sebelumnya (Pertemuan 11), kamu sudah bisa:
+- Fetch API
+- Backend
+- Laravel
+- Loading data
 
-- Membuat elemen `<li>` dengan `createElement()`
-- Menampilkannya ke `<ul>` dengan `appendChild()`
+## 1️⃣ Apa itu Synchronous vs Asynchronous?
 
-Sekarang kita lanjutkan:
-➡️ **Mengubah data**
-➡️ **Menghapus data**
+### 🔹 Synchronous (Berurutan)
 
-📌 Inilah yang disebut **CRUD di frontend**:
+Kode dijalankan **satu per satu**, harus menunggu baris sebelumnya selesai.
 
-- Create → tambah data
-- Update → ubah data
-- Delete → hapus data
+Contoh logika:
+
+1. Jalankan baris 1
+2. Selesai
+3. Jalankan baris 2
+
+📌 Cepat dipahami, tapi **tidak cocok** untuk:
+
+- Ambil data server
+- Proses berat
+- Delay waktu
+
+### 🔹 Asynchronous (Tidak Menunggu)
+
+Kode **tidak menunggu proses lama selesai**.
+Contoh Logika :
+
+1. Jalankan proses A (lama)
+2. Lanjutkan proses lain
+3. Nanti saat A selesai → baru diproses
+
+📌 Inilah cara kerja:
+
+- Website modern
+- API
+- Backend
+- Laravel
+
+## 2️⃣ Kenapa Perlu Asynchronous?
+
+**📘 Penjelasan**
+Bayangkan:
+
+- User klik tombol
+- Website ambil data dari server
+- Server butuh waktu 2–3 detik
+
+❓ Kalau website **menunggu tanpa async**:
+
+- Halaman freeze
+- User mengira website error
+
+✅ Solusi:
+
+- Tampilkan **loading**, lalu update data saat siap
+
+## 3️⃣ `setTimeout()`
+
+**📘 Penjelasan**
+`setTimeout()` digunakan untuk:
+
+- Menjalankan kode **setelah waktu tertentu**
+- Memberi **delay eksekusi**
+
+Format dasar:
+
+```js
+setTimeout(function () {
+  // kode dijalankan setelah delay
+}, waktu_dalam_milidetik);
+```
+
+📌 1 detik = **1000 ms**
 
 ## 🧪 Praktik
 
-Sebelum masuk JavaScript, **pastikan HTML berikut ADA**.
-JavaScript hanya akan **mengambil & memodifikasi HTML ini**.
-
-👉 Buat file `index.html`
-👉 Gunakan struktur HTML berikut:
+👉 Buat file index.html
+👉 Ketik kode berikut manual
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
-    <title>DOM Update & Delete</title>
+    <title>Asynchronous JavaScript - setTimeout</title>
   </head>
   <body>
-    <h3>Daftar Tugas</h3>
+    <h3>Status</h3>
 
-    <input type="text" id="inputData" placeholder="Masukkan tugas" />
-    <button id="btnTambah">Tambah</button>
-
-    <ul id="listData"></ul>
+    <!-- Teks ini akan diubah oleh JavaScript -->
+    <p id="statusText"></p>
   </body>
 </html>
 ```
 
-📌 `<ul id="listData">` adalah **wadah data dinamis**
-📌 Semua `<li>` akan dibuat oleh JavaScript
+📌 `<p id="statusText">` adalah **target** yang akan diubah nanti.
 
-### Mengubah Isi Elemen (UPDATE)
-
-Mengubah isi elemen DOM bisa dilakukan dengan:
-
-- `innerText`
-- Biasanya dipicu oleh **event klik**
-
-📌 Contoh kasus kita:
-
-- Klik item → status berubah jadi **“Selesai”**
-
-👉 Tambahkan `<script>` di bawah HTML:
+👉 Sekarang Tambahkan `<script>` di bawah HTML:
 
 ```html
 <script>
-  // Ambil elemen dari HTML
-  let input = document.getElementById("inputData");
-  let tombol = document.getElementById("btnTambah");
-  let list = document.getElementById("listData");
+  // Mengambil elemen <p> dari HTML
+  let status = document.getElementById("statusText");
 
-  // Event tambah data
-  tombol.addEventListener("click", function () {
-    let nilai = input.value;
-
-    if (nilai === "") {
-      alert("Input tidak boleh kosong");
-      return;
-    }
-
-    // Buat elemen <li>
-    let item = document.createElement("li");
-    item.innerText = nilai;
-
-    // EVENT UPDATE:
-    // Saat item diklik, ubah teksnya
-    item.addEventListener("click", function () {
-      item.innerText = item.innerText + " (Selesai)";
-    });
-
-    list.appendChild(item);
-    input.value = "";
-  });
+  // Menampilkan teks awal
+  status.innerText = "Loading...";
 </script>
 ```
 
-📌 Sekarang COBA:
+📌 **COBA SEKARANG**:
 
-- Tambah item
-- Klik item → teks berubah
+- Buka di browser
+- Teks “Loading…” muncul
 
-**➡️ Inilah UPDATE di frontend**
-
-### Menghapus Elemen (DELETE)
-
-Untuk menghapus elemen DOM, bisa gunakan:
-
-```js
-element.remove();
-```
-
-📌 Biasanya dipicu oleh:
-
-- Tombol hapus
-- Ikon delete
-- Event tertentu
-
-Contoh Kasus kita :
-
-- Setiap item punya tombol **Hapus**
-- Saat diklik → item **hilang dari halaman**
-
-👉 GANTI `<script>` dengan versi lengkap berikut:
+👉 Lanjutkan script yang sama:
 
 ```html
 <script>
-  let input = document.getElementById("inputData");
-  let tombol = document.getElementById("btnTambah");
-  let list = document.getElementById("listData");
+  let status = document.getElementById("statusText");
 
-  tombol.addEventListener("click", function () {
-    let nilai = input.value;
+  // Teks awal
+  status.innerText = "Loading...";
 
-    if (nilai === "") {
-      alert("Input tidak boleh kosong");
-      return;
-    }
-
-    // =========================
-    // CREATE
-    // =========================
-    let item = document.createElement("li");
-    item.innerText = nilai;
-
-    // =========================
-    // UPDATE (klik item)
-    // =========================
-    item.addEventListener("click", function () {
-      item.innerText = nilai + " (Selesai)";
-    });
-
-    // =========================
-    // DELETE (tombol hapus)
-    // =========================
-    let btnHapus = document.createElement("button");
-    btnHapus.innerText = "Hapus";
-
-    btnHapus.addEventListener("click", function () {
-      item.remove();
-    });
-
-    // Masukkan tombol hapus ke dalam item
-    item.appendChild(btnHapus);
-
-    // Masukkan item ke list
-    list.appendChild(item);
-
-    input.value = "";
-  });
+  // Menjalankan kode setelah 3 detik
+  setTimeout(function () {
+    // Kode di dalam sini TIDAK dijalankan langsung
+    status.innerText = "Data berhasil dimuat";
+  }, 3000); // 3000 ms = 3 detik
 </script>
 ```
 
-📌 COBA SEKARANG:
+📌 **COBA SEKARANG**:
 
-- Tambah data
-- Klik item → status berubah
-- Klik tombol hapus → item hilang
+1. Refresh halaman
+2. Perhatikan:
+   - Awalnya: Loading…
+   - Setelah 3 detik: Data berhasil dimuat
+
+➡️ **Inilah asynchronous JavaScript**
+
+## 7️⃣ Penjelasan Alur
+
+Urutan yang terjadi **BUKAN** ini:
+
+- Loading → tunggu → tampil
+
+Tapi ini:
+
+1. Loading ditampilkan
+2. setTimeout disiapkan
+3. JavaScript lanjut jalan
+4. Setelah 3 detik → callback dijalankan
+
+📌 **Callback** = function yang dijalankan belakangan
+
+## 8️⃣ Simulasi Dunia Backend
+
+**📘 Penanaman Konsep Backend**
+
+- Menunggu respon server butuh waktu
+
+Simulasi:
+
+- Loading… → request ke server
+- 3 detik → server kirim response
+- Data berhasil dimuat → response ditampilkan
+
+📌 Inilah yang akan kamu temui di:
+
+- Fetch API
+- AJAX
+- Laravel Controller
+- API
 
 ## 🧠 Latihan Mandiri
 
-1️⃣ Tambahkan:
+1️⃣ Ubah:
 
-- Konfirmasi sebelum hapus (`confirm()`)
+- Delay menjadi 5 detik
 
-2️⃣ Jika item sudah “Selesai”:
+2️⃣ Ubah teks:
 
-- Tidak boleh diubah lagi
+- “Mengambil data…”
+- “Data siap digunakan”
 
 3️⃣ Tambahkan:
 
-- Tombol “Reset Semua”
+- Tombol “Mulai Loading”
+  (setTimeout hanya berjalan saat tombol diklik)
