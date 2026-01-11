@@ -1,211 +1,211 @@
-# 🟦 Modul 15 Fetch API (Dasar)
+# 🟦 Modul 16 Asynchronous JavaScript: `async / await`
 
 **🎯 Tujuan Pembelajaran**
-
 Setelah modul ini, siswa mampu:
 
-- Memahami apa itu **API**
-- Memahami konsep **request & response**
-- Mengambil data dari **API public** menggunakan `fetch()`
-- Mengolah data **JSON**
-- Menampilkan data ke HTML
-- Memahami komunikasi **Frontend ↔ Backend**
+- Memahami apa itu `async` dan `await`
+- Menyederhanakan kode asynchronous
+- Menggunakan `fetch` tanpa `.then()` berantai
 
-## 1️⃣ Apa itu API?
+## 1️⃣ Masalah pada `fetch()` dengan `then()`
 
 **📘 Penjelasan**
-**API (Application Programming Interface)** adalah:
-Cara **frontend meminta data ke backend**
-
-API memungkinkan:
-
-- Website mengambil data
-- Aplikasi mobile mengambil data
-- Sistem saling berkomunikasi
-
-📌 Contoh di dunia nyata:
-
-- Ambil data user
-- Ambil data produk
-- Ambil data cuaca
-
-## 2️⃣ Konsep Request & Response
-
-**📘 Penjelasan**
-
-Alur komunikasi API selalu seperti ini:
-Frontend → Request → Backend
-Frontend ← Response ← Backend
-
-Contoh:
-
-- Frontend: “Minta data user”
-- Backend: “Ini datanya (JSON)”
-
-📌 Frontend **tidak tahu isi database**,
-Frontend **hanya tahu response dari API**.
-
-## 3️⃣ Apa itu JSON?
-
-**📘 Penjelasan**
-**JSON (JavaScript Object Notation)** adalah format data standar API.
-Contoh JSON:
-
-```json
-{
-  "name": "John Doe",
-  "email": "john@mail.com"
-}
-```
-
-📌 JSON **mudah dibaca JavaScript**
-
-## 4️⃣ `fetch()`
-
-**📘 Penjelasan**
-`fetch()` digunakan untuk:
-
-- Mengirim request ke API
-- Menerima response dari server
-
-Format dasar:
+Kode fetch dengan `then()` biasanya seperti ini:
 
 ```js
 fetch(url)
   .then((response) => response.json())
   .then((data) => {
-    // gunakan data
+    // proses data
   });
 ```
 
-📌 `fetch()` adalah **asynchronous**
-➡️ Konsep ini sudah kamu pelajari di `setTimeout` & `setInterval`
+Masalah untuk pemula:
+
+- Terlalu banyak `.then()`
+- Sulit dibaca
+- Sulit debug
+- Tidak natural seperti kode biasa
+
+📌 Solusinya adalah `async / await`
+
+## 2️⃣ Apa itu `async / await`?
+
+📘 Penjelasan
+
+- `async` → menandai function **asynchronous**
+- `await` → menyuruh JavaScript **menunggu hasil async**
+
+📌 Dengan `async / await`:
+
+- Kode async terlihat seperti **kode biasa**
+- Tidak perlu **.then()** panjang
+
+## 3️⃣ Perbandingan: then() vs async/await
+
+**📘 Perbandingan Konsep**
+❌ **Dengan** `then()`
+
+```js
+fetch(url)
+  .then((res) => res.json())
+  .then((data) => {
+    console.log(data);
+  });
+```
+
+✅ **Dengan** `async / await`
+
+```js
+async function ambilData() {
+  let res = await fetch(url);
+  let data = await res.json();
+  console.log(data);
+}
+```
+
+📌 Lebih:
+
+- Ringkas
+- Mudah dibaca
+- Mudah diajarkan
+
+## 4️⃣ Aturan WAJIB `async / await`
+
+**📘 Penjelasan**
+
+❗ `await` **HANYA boleh dipakai di dalam function async**
+
+❌ SALAH:
+
+```js
+await fetch(url);
+```
+
+✅ BENAR:
+
+```js
+async function ambilData() {
+  await fetch(url);
+}
+```
 
 ## Praktik
 
-👉 Buat file `index.html`
-👉 Ketik manual HTML berikut
+👉 Gunakan kembali `index.html` dari Modul 15:
 
 ```html
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Fetch API Dasar</title>
+    <title>Fetch API - Async Await</title>
   </head>
   <body>
     <h3>Daftar User</h3>
 
-    <!-- Tombol untuk mengambil data dari API -->
     <button id="btnLoad">Ambil Data</button>
 
-    <!-- List untuk menampilkan data user -->
     <ul id="userList"></ul>
   </body>
 </html>
 ```
 
-📌 `<ul id="userList">` adalah **target hasil data API**
-
-Kita akan menggunakan **API public (gratis)** untuk latihan:
-👉 API user dummy:
-
-```txt
-https://jsonplaceholder.typicode.com/users
-```
-
-API ini mengembalikan:
-
-- Nama user
-- Email
-- Alamat
-- dll
-
-👉 Sekarang Tambahkan `<script>` **di bawah HTML**:
+👉 Tambahkan `<script>` di bawah HTML:
 
 ```html
 <script>
-  // =====================================
+  // ===============================
   // 1. Ambil elemen dari HTML
-  // =====================================
+  // ===============================
   let tombol = document.getElementById("btnLoad");
   let list = document.getElementById("userList");
 
-  // =====================================
-  // 2. Event klik tombol
-  // =====================================
-  tombol.addEventListener("click", function () {
-    // =====================================
-    // 3. Kirim request ke API menggunakan fetch
-    // =====================================
-    fetch("https://jsonplaceholder.typicode.com/users")
-      // Response dari server diubah ke JSON
-      .then(function (response) {
-        return response.json();
-      })
+  // ===============================
+  // 2. Function async ambil data
+  // ===============================
+  async function ambilUser() {
+    // Tampilkan loading
+    list.innerHTML = "<li>Loading...</li>";
 
-      // Data JSON siap digunakan
-      .then(function (data) {
-        // Kosongkan list sebelum diisi
-        list.innerHTML = "";
+    // Kirim request ke API
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
 
-        // =====================================
-        // 4. Loop data user
-        // =====================================
-        data.forEach(function (user) {
-          // Buat elemen <li>
-          let item = document.createElement("li");
+    // Ubah response ke JSON
+    let data = await response.json();
 
-          // Isi <li> dengan nama dan email
-          item.innerText = user.name + " - " + user.email;
+    // Kosongkan list
+    list.innerHTML = "";
 
-          // Masukkan ke <ul>
-          list.appendChild(item);
-        });
-      });
-  });
+    // Tampilkan data ke HTML
+    data.forEach(function (user) {
+      let item = document.createElement("li");
+      item.innerText = user.name + " - " + user.email;
+      list.appendChild(item);
+    });
+  }
+
+  // ===============================
+  // 3. Event klik tombol
+  // ===============================
+  tombol.addEventListener("click", ambilUser);
 </script>
 ```
 
-Alur yang Terjadi
+## Alur Berpikir Async Await (WAJIB PAHAM)
 
 Saat tombol diklik:
 
-1. Frontend kirim request (fetch)
-2. Backend kirim response (JSON)
-3. JavaScript membaca JSON
-4. Data ditampilkan ke HTML
+1. Function async dipanggil
+2. fetch() dijalankan
+3. await → tunggu response
+4. response.json()
+5. await → tunggu data siap
+6. Data ditampilkan
 
-## Kenapa Harus then()?
+📌 JavaScript **tidak freeze**, hanya **menunggu di function itu saja**
+
+## Error Handling (Pengenalan Singkat)
 
 **📘 Penjelasan**
-Karena `fetch()` adalah **asynchronous**:
 
-- JavaScript **tidak menunggu**
-- `then()` digunakan untuk:
-  - Menunggu response selesai
-  - Baru memproses data
+Async/await bisa dikombinasikan dengan `try...catch`
 
-📌 Tanpa `then()` → data belum siap
+```js
+try {
+  // kode async
+} catch (error) {
+  // jika error
+}
+```
 
-## 🧠 Latihan Mandiri
+Tambahkan try-catch (Opsional)
 
-1️⃣ Tampilkan:
+```js
+async function ambilUser() {
+  try {
+    let response = await fetch("https://jsonplaceholder.typicode.com/users");
+    let data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.log("Terjadi error:", error);
+  }
+}
+```
 
-- Username saja
+## 🧠 Latihan Mandiri (WAJIB)
+
+1️⃣ Tampilkan hanya:
+
+- Nama user saja
 
 2️⃣ Tambahkan:
 
-- Loading text saat fetch berjalan
+- Tombol **Clear Data**
 
 3️⃣ Tambahkan:
 
-- Tombol Clear Data
+- Loading + Error message
 
 4️⃣ Tantangan:
 
-- Tampilkan data dalam format:
-
-```txt
-Nama:
-Email:
-```
+- Gunakan `try...catch`
